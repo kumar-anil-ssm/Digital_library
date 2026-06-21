@@ -1,0 +1,16 @@
+package com.project.library.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import com.project.library.model.Book;
+import com.project.library.model.Student;
+
+public interface BookRepository extends JpaRepository<Book, Integer> {
+
+	//@Query(value="select * from books where student_id=? 1", nativeQuery=true)
+	 List<Book> findByStudentId(Integer studentId);
+
+}
